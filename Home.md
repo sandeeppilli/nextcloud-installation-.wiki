@@ -1,20 +1,16 @@
 Install Nextcloud 17 on CentOS 8
 
 	yum install httpd mariadb-server mariadb wget unzip -y
+        yum install -y php php-mysqlnd php-common php-json php-xml  php-gd php-mbstring php-process  php-pecl-zip php-pdo 
+        php-intl  php-ldap
 
-  	yum install -y php php-mysqlnd php-common php-json php-xml  php-gd php-mbstring php-process  php-pecl-zip php-pdo php-intl  php-ldap
-
-         systemctl start httpd
-	
-         systemctl start mariadb
-
-
+        systemctl start httpd
+        systemctl start mariadb
         systemctl enable httpd
         systemctl enable mariadb
 
         mysql_secure_installation
-       
-	mysql -u root -p
+        mysql -u root -p
 	create database nextcloud;
         grant all on nextcloud.* to 'nextclouduser'@'localhost' identified by 'PASSWORD';
         FLUSH PRIVILEGES;
@@ -33,33 +29,23 @@ Install Nextcloud 17 on CentOS 8
 
        
 	vi /etc/httpd/conf/httpd.conf
-
-
-1.	<Directory "/var/www">
+	<Directory "/var/www">
     	AllowOverride None
     	# Allow open access:
    	 Require all granted
 	</Directory>
-        
-       Change to
-
+        Change to
         <Directory "/var/www">
          AllowOverride All
-  	  # Allow open access:
+        # Allow open access:
     	Require all granted
 	</Directory>
-     
-       	
-2.      <Directory "/var/www/html">
-	this
-
-   	 AllowOverride None
+       <Directory "/var/www/html"> this
+        AllowOverride None
 	to
-
-   	 AllowOverride All
-	then
-
-	systemctl restart httpd
+        AllowOverride All
+	
+        systemctl restart httpd
 
 
 
